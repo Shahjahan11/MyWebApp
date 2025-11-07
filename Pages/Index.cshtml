@@ -1,0 +1,80 @@
+﻿@page
+@model IndexModel
+@{
+    string userName = "Shah Jahan";        
+    var today = DateTime.Now.ToLongDateString(); 
+    var tasks = new List<string> { "Learn C#", "Practice Razor", "Build Web App" };
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>  
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+
+    <header style="background-color:#0078d7; color:white; padding:15px;">
+        <h1>Welcome, @userName 👋</h1>        
+        <p>Today is @today</p>                
+    </header>
+
+    <main style="padding:20px;">
+        <h2>Your Learning Tasks</h2>
+        <ul>
+            @foreach (var task in tasks)
+            {
+                <li>@task</li>      
+            }
+        </ul>
+
+       
+        @if (tasks.Count > 2)
+        {
+            <p style="color:green;">✅ You have @tasks.Count tasks to complete!</p>
+        }
+        else
+        {
+            <p style="color:red;">⚠️ Add more tasks!</p>
+        }
+
+        <h3>Add New Task</h3>
+        <form method="post" action="#">
+            <label for="taskName">Task Name:</label>
+            <input type="text" id="taskName" name="taskName" placeholder="Enter your task..." />
+            <button type="submit">Add Task</button>
+        </form>
+
+        <h3>Task Progress Table</h3>
+        <table border="1" cellpadding="5" style="border-collapse: collapse;">
+            <thead style="background-color:#ddd;">
+                <tr>
+                    <th>Task</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Learn C#</td>
+                    <td>✅ Done</td>
+                </tr>
+                <tr>
+                    <td>Practice Razor</td>
+                    <td>⏳ In Progress</td>
+                </tr>
+                <tr>
+                    <td>Build Web App</td>
+                    <td>❌ Not Started</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+
+    <footer style="margin-top:30px; background-color:#333; color:white; padding:10px; text-align:center;">
+        <p>&copy; @DateTime.Now.Year - MyWebApp | Powered by ASP.NET Core</p>
+    </footer>
+
+</body>
+</html>
